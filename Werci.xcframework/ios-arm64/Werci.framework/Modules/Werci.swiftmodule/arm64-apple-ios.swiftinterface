@@ -1,0 +1,330 @@
+// swift-interface-format-version: 1.0
+// swift-compiler-version: Apple Swift version 6.4.2 effective-5.10 (swiftlang-6.4.2.1.9 clang-2100.4.1.1)
+// swift-module-flags: -target arm64-apple-ios15.0 -enable-objc-interop -enable-library-evolution -language-mode 5 -O -enable-experimental-feature DebugDescriptionMacro -module-name Werci -package-name wercisdk
+// swift-module-flags-ignorable:  -formal-cxx-interoperability-mode=off -interface-compiler-version 6.4.2
+import Compression
+import CoreTelephony
+import CryptoKit
+import Darwin
+import Foundation
+import MachO
+import MetricKit
+import Network
+import ObjectiveC
+import QuartzCore
+import Security
+import Swift
+import UIKit
+import _Concurrency
+import _StringProcessing
+import _SwiftConcurrencyShims
+import os
+public enum BreadcrumbType : Swift::String, Swift::Sendable, Swift::CaseIterable {
+  case navigation, ui, http, console, state, custom
+  public init?(rawValue: Swift::String)
+  public typealias AllCases = [Werci::BreadcrumbType]
+  public typealias RawValue = Swift::String
+  nonisolated public static var allCases: [Werci::BreadcrumbType] {
+    get
+  }
+  public var rawValue: Swift::String {
+    get
+  }
+}
+public enum AttributeValue : Swift::Equatable, Swift::Sendable {
+  case string(Swift::String)
+  case bool(Swift::Bool)
+  case int(Swift::Int64)
+  case double(Swift::Double)
+  case array([Werci::AttributeValue])
+  case kvlist([(Swift::String, Werci::AttributeValue)])
+  public static func == (lhs: Werci::AttributeValue, rhs: Werci::AttributeValue) -> Swift::Bool
+}
+extension Werci::AttributeValue : Swift::ExpressibleByStringLiteral, Swift::ExpressibleByBooleanLiteral, Swift::ExpressibleByIntegerLiteral, Swift::ExpressibleByFloatLiteral {
+  public init(stringLiteral value: Swift::String)
+  public init(booleanLiteral value: Swift::Bool)
+  public init(integerLiteral value: Swift::Int64)
+  public init(floatLiteral value: Swift::Double)
+  public typealias BooleanLiteralType = Swift::Bool
+  public typealias ExtendedGraphemeClusterLiteralType = Swift::String
+  public typealias FloatLiteralType = Swift::Double
+  public typealias IntegerLiteralType = Swift::Int64
+  public typealias StringLiteralType = Swift::String
+  public typealias UnicodeScalarLiteralType = Swift::String
+}
+public typealias Attributes = [(Swift::String, Werci::AttributeValue)]
+public enum WerciLevel : Swift::Int, Swift::Comparable, Swift::Sendable, Swift::CaseIterable {
+  case debug
+  case info
+  case warn
+  case error
+  case fatal
+  public var text: Swift::String {
+    get
+  }
+  public static func < (a: Werci::WerciLevel, b: Werci::WerciLevel) -> Swift::Bool
+  public init?(rawValue: Swift::Int)
+  public typealias AllCases = [Werci::WerciLevel]
+  public typealias RawValue = Swift::Int
+  nonisolated public static var allCases: [Werci::WerciLevel] {
+    get
+  }
+  public var rawValue: Swift::Int {
+    get
+  }
+}
+public protocol WerciCrashReporter : AnyObject {
+  func install(directory: Foundation::URL) throws
+  var isInstalled: Swift::Bool { get }
+  func setContext(_ value: Swift::String?, forKey key: Swift::String)
+  func pendingReports() -> [Werci::WerciCrashReport]
+  func deleteReport(id: Swift::Int64)
+  func startHangDetection(thresholdMs: Swift::Int64, onHang: @escaping @Sendable (Werci::WerciHang) -> Swift::Void) -> Swift::Bool
+}
+extension Werci::WerciCrashReporter {
+  public func startHangDetection(thresholdMs: Swift::Int64, onHang: @escaping @Sendable (Werci::WerciHang) -> Swift::Void) -> Swift::Bool
+}
+public struct WerciHang : Swift::Sendable {
+  public var start: Foundation::Date
+  public var durationMs: Swift::Int64
+  public var stack: Swift::String
+  public init(start: Foundation::Date, durationMs: Swift::Int64, stack: Swift::String)
+}
+public struct WerciCrashReport : Swift::Sendable {
+  public enum Kind : Swift::Sendable, Swift::Equatable {
+    case crash
+    case watchdogHang
+    case termination(reason: Swift::String)
+    public static func == (a: Werci::WerciCrashReport.Werci::Kind, b: Werci::WerciCrashReport.Werci::Kind) -> Swift::Bool
+  }
+  public var id: Swift::Int64
+  public var kind: Werci::WerciCrashReport.Werci::Kind
+  public var time: Foundation::Date?
+  public var type: Swift::String
+  public var message: Swift::String
+  public var stack: Swift::String
+  public var context: [Swift::String : Swift::String]
+  public var appVersion: Swift::String?
+  public var hangDurationMs: Swift::Int64?
+  public var threadId: Swift::Int64?
+  public var threadName: Swift::String?
+  public var osName: Swift::String?
+  public var osVersion: Swift::String?
+  public var osBuildId: Swift::String?
+  public init(id: Swift::Int64, kind: Werci::WerciCrashReport.Werci::Kind, time: Foundation::Date?, type: Swift::String, message: Swift::String, stack: Swift::String, context: [Swift::String : Swift::String] = [:], appVersion: Swift::String? = nil, hangDurationMs: Swift::Int64? = nil, threadId: Swift::Int64? = nil, threadName: Swift::String? = nil, osName: Swift::String? = nil, osVersion: Swift::String? = nil, osBuildId: Swift::String? = nil)
+}
+public enum Semconv {
+  public static let schemaVersion: Swift::String
+  public static let semconvVersion: Swift::String
+  public static let schemaURL: Swift::String
+  public static let scopeName: Swift::String
+  public enum Resource {
+    public static let serviceName: Swift::String
+    public static let serviceVersion: Swift::String
+    public static let buildId: Swift::String
+    public static let appBuildId: Swift::String
+    public static let installationId: Swift::String
+    public static let environment: Swift::String
+    public static let appId: Swift::String
+    public static let sdkName: Swift::String
+    public static let sdkVersion: Swift::String
+    public static let sdkLanguage: Swift::String
+    public static let distroName: Swift::String
+    public static let distroVersion: Swift::String
+    public static let osName: Swift::String
+    public static let osVersion: Swift::String
+    public static let osBuildId: Swift::String
+    public static let osType: Swift::String
+    public static let deviceId: Swift::String
+    public static let deviceManufacturer: Swift::String
+    public static let deviceModel: Swift::String
+    public static let deviceModelName: Swift::String
+    public static let orgId: Swift::String
+  }
+  public enum Record {
+    public static let eventId: Swift::String
+    public static let sessionId: Swift::String
+    public static let seq: Swift::String
+    public static let userId: Swift::String
+    public static let screen: Swift::String
+    public static let screenName: Swift::String
+    public static let screenId: Swift::String
+    public static let previousScreenName: Swift::String
+    public static let networkType: Swift::String
+    public static let networkSubtype: Swift::String
+    public static let appState: Swift::String
+    public static let previousSessionId: Swift::String
+    public static let breadcrumbs: Swift::String
+  }
+  public enum Exception {
+    public static let type: Swift::String
+    public static let message: Swift::String
+    public static let stacktrace: Swift::String
+    public static let handled: Swift::String
+    public static let fingerprint: Swift::String
+    public static let logger: Swift::String
+    public static let crashTime: Swift::String
+    public static let durationMs: Swift::String
+    public static let applicationNotResponding: Swift::String
+    public static let hangDuration: Swift::String
+    public static let terminationReason: Swift::String
+    public static let crashId: Swift::String
+    public static let threadId: Swift::String
+    public static let threadName: Swift::String
+  }
+  public enum Span {
+    public static let appStart: Swift::String
+    public static let appStartType: Swift::String
+    public static let click: Swift::String
+    public static let widgetName: Swift::String
+    public static let widgetId: Swift::String
+  }
+  public enum Jank {
+    public static let frameCount: Swift::String
+    public static let threshold: Swift::String
+    public static let period: Swift::String
+  }
+  public enum Event {
+    public static let exception: Swift::String
+    public static let crash: Swift::String
+    public static let hang: Swift::String
+    public static let screenView: Swift::String
+    public static let jank: Swift::String
+    public static let widgetClick: Swift::String
+    public static let appException: Swift::String
+    public static let anr: Swift::String
+    public static let freeze: Swift::String
+    public static let lifecycle: Swift::String
+    public static let sessionStart: Swift::String
+    public static let sessionEnd: Swift::String
+    public static let bcNavigation: Swift::String
+    public static let bcUI: Swift::String
+    public static let bcHTTP: Swift::String
+    public static let bcConsole: Swift::String
+    public static let bcState: Swift::String
+    public static let bcCustom: Swift::String
+  }
+}
+public struct AppAttribute : Swift::Hashable, Swift::Sendable, Swift::ExpressibleByStringLiteral {
+  public let key: Swift::String
+  public init(_ key: Swift::String)
+  public init(stringLiteral value: Swift::String)
+  public static func == (a: Werci::AppAttribute, b: Werci::AppAttribute) -> Swift::Bool
+  public typealias ExtendedGraphemeClusterLiteralType = Swift::String
+  public typealias StringLiteralType = Swift::String
+  public typealias UnicodeScalarLiteralType = Swift::String
+  public func hash(into hasher: inout Swift::Hasher)
+  public var hashValue: Swift::Int {
+    get
+  }
+}
+public enum Werci {
+  public static func start(_ options: Werci::WerciOptions)
+  public static func log(_ level: Werci::WerciLevel, _ message: Swift::String, _ attributes: [Werci::AppAttribute : Werci::AttributeValue] = [:])
+  public static func addBreadcrumb(_ message: Swift::String)
+  public static func breadcrumb(_ category: Swift::String, _ message: Swift::String, data: [Swift::String : Swift::String] = [:])
+  @inline(never) public static func captureException(_ error: any Swift::Error, handled: Swift::Bool = true, fingerprint: Swift::String? = nil, _ attributes: [Werci::AppAttribute : Werci::AttributeValue] = [:])
+  @inline(never) public static func captureException(_ exception: Foundation::NSException, handled: Swift::Bool = true)
+  public static func setScreen(_ name: Swift::String, id: Swift::String? = nil)
+  public static func trackAction(_ target: Swift::String, action: Swift::String = "tap")
+  public static func setUser(id: Swift::String?)
+  public static func setDataCollectionEnabled(_ enabled: Swift::Bool?)
+  public static func setCustomKey(_ key: Swift::String, _ value: Swift::String?)
+  public static func addFeatureFlag(_ flag: Swift::String, result: Swift::Bool)
+  public static func onLogin()
+  public static func onLogout()
+  public static func count(_ name: Swift::String, _ value: Swift::Int = 1, unit: Swift::String = "", _ attributes: [Werci::AppAttribute : Werci::AttributeValue] = [:])
+  public static func gauge(_ name: Swift::String, _ value: Swift::Double, unit: Swift::String = "", _ attributes: [Werci::AppAttribute : Werci::AttributeValue] = [:])
+  public static func distribution(_ name: Swift::String, _ value: Swift::Double, unit: Swift::String = "", _ attributes: [Werci::AppAttribute : Werci::AttributeValue] = [:])
+  public static func flush()
+}
+public struct WerciDSN : Swift::Sendable, Swift::Equatable, Swift::CustomStringConvertible {
+  public let endpoint: Foundation::URL
+  public let publicKey: Swift::String
+  public let projectId: Swift::String
+  public init?(_ string: Swift::String)
+  public var description: Swift::String {
+    get
+  }
+  public static func == (a: Werci::WerciDSN, b: Werci::WerciDSN) -> Swift::Bool
+}
+extension Werci::Werci {
+  public static func captureEvent(_ name: Swift::String, level: Werci::WerciLevel = .info, params: [Swift::String : Any] = [:], logger: Swift::String? = nil, tags: [Swift::String : Swift::String] = [:], fingerprint: Swift::String? = nil)
+}
+public struct WerciOptions : @unchecked Swift::Sendable {
+  public struct AutoCollect : Swift::OptionSet, Swift::Sendable {
+    public let rawValue: Swift::Int
+    public init(rawValue: Swift::Int)
+    public static let crashes: Werci::WerciOptions.Werci::AutoCollect
+    public static let lifecycle: Werci::WerciOptions.Werci::AutoCollect
+    public static let navigation: Werci::WerciOptions.Werci::AutoCollect
+    public static let http: Werci::WerciOptions.Werci::AutoCollect
+    public static let ui: Werci::WerciOptions.Werci::AutoCollect
+    public static let network: Werci::WerciOptions.Werci::AutoCollect
+    public static let jank: Werci::WerciOptions.Werci::AutoCollect
+    public static let all: Werci::WerciOptions.Werci::AutoCollect
+    public typealias ArrayLiteralElement = Werci::WerciOptions.Werci::AutoCollect
+    public typealias Element = Werci::WerciOptions.Werci::AutoCollect
+    public typealias RawValue = Swift::Int
+  }
+  public var dsn: Werci::WerciDSN? {
+    get
+  }
+  public var endpoint: Foundation::URL
+  public var appId: Swift::String
+  public var environment: Swift::String
+  public var buildId: Swift::String
+  public var tokenProvider: @Sendable () async -> Swift::String?
+  public var serviceName: Swift::String
+  public var serviceVersion: Swift::String
+  public var orgId: Swift::String?
+  public var routeTemplate: ((Foundation::URL) -> Swift::String?)?
+  public var enabledUntilConfig: Swift::Bool
+  public var autoCollect: Werci::WerciOptions.Werci::AutoCollect
+  public var pinnedSPKISHA256: [Swift::String]
+  public var deviceIdSalt: Swift::String?
+  public var debugLogging: Swift::Bool
+  public var crashReporter: (any Werci::WerciCrashReporter)?
+  public var hangThresholdMs: Swift::Int64
+  public static let defaultHangThresholdMs: Swift::Int64
+  public var ignoredHTTPHosts: Swift::Set<Swift::String>
+  public var traceparentHosts: [Swift::String]
+  public var dropReportEnabled: Swift::Bool
+  public var tracesSampleRate: Swift::Double
+  public var flushInterval: Foundation::TimeInterval
+  public static let defaultFlushInterval: Swift::Double
+  public var sensitiveKeys: Swift::Set<Swift::String>
+  public init(dsn: Swift::String, environment: Swift::String = "production", appId: Swift::String? = nil, buildId: Swift::String? = nil, serviceName: Swift::String? = nil, serviceVersion: Swift::String? = nil, autoCollect: Werci::WerciOptions.Werci::AutoCollect = .all, pinnedSPKISHA256: [Swift::String] = [], debugLogging: Swift::Bool = false, routeTemplate: ((Foundation::URL) -> Swift::String?)? = nil, crashReporter: (any Werci::WerciCrashReporter)? = nil)
+  public init(endpoint: Foundation::URL, appId: Swift::String, environment: Swift::String, buildId: Swift::String? = nil, serviceName: Swift::String? = nil, serviceVersion: Swift::String? = nil, orgId: Swift::String? = nil, enabledUntilConfig: Swift::Bool = true, autoCollect: Werci::WerciOptions.Werci::AutoCollect = .all, pinnedSPKISHA256: [Swift::String] = [], deviceIdSalt: Swift::String? = nil, debugLogging: Swift::Bool = false, routeTemplate: ((Foundation::URL) -> Swift::String?)? = nil, crashReporter: (any Werci::WerciCrashReporter)? = nil, tokenProvider: @escaping @Sendable () async -> Swift::String?)
+}
+@_hasMissingDesignatedInitializers final public class WerciSpan : @unchecked Swift::Sendable {
+  final public func startChild(_ name: Swift::String) -> Werci::WerciSpan
+  @discardableResult
+  final public func setAttribute(_ key: Werci::AppAttribute, _ value: Werci::AttributeValue) -> Werci::WerciSpan
+  @discardableResult
+  final public func addEvent(_ name: Swift::String, _ attributes: [Werci::AppAttribute : Werci::AttributeValue] = [:]) -> Werci::WerciSpan
+  @discardableResult
+  final public func setError(_ message: Swift::String? = nil) -> Werci::WerciSpan
+  @discardableResult
+  @inline(never) final public func recordError(_ error: any Swift::Error) -> Werci::WerciSpan
+  final public func traceparent() -> Swift::String?
+  final public func end()
+  @objc deinit
+}
+extension Werci::Werci {
+  public static func startSpan(_ name: Swift::String) -> Werci::WerciSpan
+  public static func recordSpan(_ name: Swift::String, start: Foundation::Date, end: Foundation::Date, _ attributes: [Werci::AppAttribute : Werci::AttributeValue] = [:])
+  public static func newTraceparent() -> Swift::String?
+  public static func recordNetworkRequest(method: Swift::String, url: Foundation::URL, start: Foundation::Date, end: Foundation::Date, statusCode: Swift::Int, requestBodyBytes: Swift::Int64 = -1, responseBodyBytes: Swift::Int64 = -1, error: (any Swift::Error)? = nil, traceparent: Swift::String? = nil)
+}
+public enum WerciSDKInfo {
+  public static let name: Swift::String
+  public static let distroName: Swift::String
+  public static let language: Swift::String
+  public static let version: Swift::String
+}
+extension Werci::BreadcrumbType : Swift::Equatable {}
+extension Werci::BreadcrumbType : Swift::Hashable {}
+extension Werci::BreadcrumbType : Swift::RawRepresentable {}
+extension Werci::WerciLevel : Swift::Hashable {}
+extension Werci::WerciLevel : Swift::RawRepresentable {}
