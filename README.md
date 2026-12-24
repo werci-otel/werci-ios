@@ -4,7 +4,7 @@ The Werci iOS SDK sends your app's crashes, hangs, errors, logs, screens, taps, 
 Werci dashboard. This repo distributes it as binary XCFrameworks for Swift Package Manager and CocoaPods.
 
 - iOS 15 or later, Xcode 26 or later
-- Latest version: **0.2.0** (each version is a tag of this repo)
+- Latest version: **0.2.1** (each version is a tag of this repo)
 
 | Product | Add it | What it captures |
 |---|---|---|
@@ -31,13 +31,13 @@ Werci dashboard. This repo distributes it as binary XCFrameworks for Swift Packa
 ### Swift Package Manager
 
 In Xcode: **File → Add Package Dependencies…**, enter `https://github.com/werci-otel/werci-ios`, choose "Up to Next Major Version" from
-`0.2.0`, and add the products `Werci` and `WerciCrash` to your app target.
+`0.2.1`, and add the products `Werci` and `WerciCrash` to your app target.
 
 In a `Package.swift`:
 
 ```swift
 dependencies: [
-    .package(url: "https://github.com/werci-otel/werci-ios", from: "0.2.0"),
+    .package(url: "https://github.com/werci-otel/werci-ios", from: "0.2.1"),
 ],
 targets: [
     .target(name: "YourApp", dependencies: [
@@ -52,9 +52,9 @@ targets: [
 
 ```ruby
 target 'YourApp' do
-  pod 'Werci',      :git => 'https://github.com/werci-otel/werci-ios.git', :tag => '0.2.0'
-  pod 'WerciCrash', :git => 'https://github.com/werci-otel/werci-ios.git', :tag => '0.2.0'
-  # pod 'WerciReplay', :git => 'https://github.com/werci-otel/werci-ios.git', :tag => '0.2.0'   # optional
+  pod 'Werci',      :git => 'https://github.com/werci-otel/werci-ios.git', :tag => '0.2.1'
+  pod 'WerciCrash', :git => 'https://github.com/werci-otel/werci-ios.git', :tag => '0.2.1'
+  # pod 'WerciReplay', :git => 'https://github.com/werci-otel/werci-ios.git', :tag => '0.2.1'   # optional
 end
 
 # Xcode 27 builds iOS 15+ only, and KSCrash declares iOS 12: raise every pod to the app's minimum.

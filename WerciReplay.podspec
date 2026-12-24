@@ -1,6 +1,6 @@
 Pod::Spec.new do |s|
   s.name         = 'WerciReplay'
-  s.version      = '0.2.0'
+  s.version      = '0.2.1'
   s.summary      = 'Optional session replay for Werci: masked screenshots as rrweb segments (preview).'
   s.homepage     = 'https://github.com/werci-otel/werci-ios'
   s.license      = { :type => 'Proprietary', :text => 'Copyright Werci. All rights reserved.' }
