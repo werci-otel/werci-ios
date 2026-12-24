@@ -1,0 +1,69 @@
+// swift-interface-format-version: 1.0
+// swift-compiler-version: Apple Swift version 6.4.2 effective-5.10 (swiftlang-6.4.2.1.9 clang-2100.4.1.1)
+// swift-module-flags: -target arm64-apple-ios15.0-simulator -enable-objc-interop -enable-library-evolution -language-mode 5 -O -enable-experimental-feature DebugDescriptionMacro -module-name WerciReplay -package-name wercisdk
+// swift-module-flags-ignorable:  -formal-cxx-interoperability-mode=off -interface-compiler-version 6.4.2
+import Foundation
+import ObjectiveC
+import Swift
+import SwiftUI
+import UIKit
+import Werci
+import _Concurrency
+import _StringProcessing
+import _SwiftConcurrencyShims
+extension UIKit::UIView {
+  @_Concurrency::MainActor @preconcurrency public func werciMask()
+  @_Concurrency::MainActor @preconcurrency public func werciUnmask()
+  @_Concurrency::MainActor @preconcurrency public func werciClearMask()
+}
+@available(iOS 15.0, *)
+extension SwiftUICore::View {
+  @_Concurrency::MainActor @preconcurrency public func werciMask() -> some SwiftUICore::View
+  
+  @_Concurrency::MainActor @preconcurrency public func werciUnmask() -> some SwiftUICore::View
+  
+}
+public struct ReplaySegmentInfo : Swift::Codable, Swift::Equatable, Swift::Sendable {
+  public var sessionId: Swift::String
+  public var windowId: Swift::String
+  public var seq: Swift::Int?
+  public var format: Swift::String
+  public var firstTs: Swift::Int64
+  public var lastTs: Swift::Int64
+  public var sizeBytes: Swift::Int
+  public var events: Swift::Int
+  public var frames: Swift::Int
+  public var touches: Swift::Int
+  public var captureMsP50: Swift::Double?
+  public var captureMsP95: Swift::Double?
+  public var duplicateFrames: Swift::Int
+  public static func == (a: WerciReplay::ReplaySegmentInfo, b: WerciReplay::ReplaySegmentInfo) -> Swift::Bool
+  public func encode(to encoder: any Swift::Encoder) throws
+  public init(from decoder: any Swift::Decoder) throws
+}
+final public class WerciSessionReplay : Werci::WerciSessionReplayIntegration, @unchecked Swift::Sendable {
+  public struct Masking : Swift::Sendable {
+    public var maskAllText: Swift::Bool
+    public var maskAllImages: Swift::Bool
+    public init(maskAllText: Swift::Bool = true, maskAllImages: Swift::Bool = true)
+  }
+  final public let sessionSampleRate: Swift::Double
+  final public let onErrorSampleRate: Swift::Double
+  final public let masking: WerciReplay::WerciSessionReplay.WerciReplay::Masking
+  final public let frameInterval: Foundation::TimeInterval
+  final public let jpegQuality: Swift::Double
+  public init(sessionSampleRate: Swift::Double = 0, onErrorSampleRate: Swift::Double = 0, masking: WerciReplay::WerciSessionReplay.WerciReplay::Masking = Masking(), frameInterval: Foundation::TimeInterval = 1, jpegQuality: Swift::Double = 0.5)
+  final public var directory: Foundation::URL? {
+    get
+  }
+  final public func install(directory: Foundation::URL) throws
+  final public func sessionDidStart(id: Swift::String, mode: Werci::WerciReplayMode)
+  final public func errorDidOccur(sessionId: Swift::String, fatal: Swift::Bool)
+  final public func previousRunsReported()
+  final public func screenDidChange(_ name: Swift::String)
+  final public func touch(_ phase: Werci::WerciTouchPhase, x: Swift::Double, y: Swift::Double, time: Foundation::Date)
+  final public func stop(deleteData: Swift::Bool)
+  final public func flush(completion: (() -> Swift::Void)? = nil)
+  final public func segments() -> [WerciReplay::ReplaySegmentInfo]
+  @objc deinit
+}

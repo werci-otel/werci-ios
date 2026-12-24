@@ -1,6 +1,6 @@
 Pod::Spec.new do |s|
   s.name         = 'Werci'
-  s.version      = '0.1.0'
+  s.version      = '0.2.0'
   s.summary      = 'Werci client telemetry SDK: logs, errors, crashes, hangs, screens and network as OTLP.'
   s.homepage     = 'https://github.com/werci-otel/werci-ios'
   s.license      = { :type => 'Proprietary', :text => 'Copyright Werci. All rights reserved.' }

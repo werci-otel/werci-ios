@@ -218,6 +218,37 @@ public struct AppAttribute : Swift::Hashable, Swift::Sendable, Swift::Expressibl
     get
   }
 }
+public enum WerciReplayMode : Swift::String, Swift::Sendable {
+  case off
+  case session
+  case buffer
+  public init?(rawValue: Swift::String)
+  public typealias RawValue = Swift::String
+  public var rawValue: Swift::String {
+    get
+  }
+}
+public enum WerciTouchPhase : Swift::Sendable {
+  case began
+  case moved
+  case ended
+  public static func == (a: Werci::WerciTouchPhase, b: Werci::WerciTouchPhase) -> Swift::Bool
+  public func hash(into hasher: inout Swift::Hasher)
+  public var hashValue: Swift::Int {
+    get
+  }
+}
+public protocol WerciSessionReplayIntegration : AnyObject {
+  var sessionSampleRate: Swift::Double { get }
+  var onErrorSampleRate: Swift::Double { get }
+  func install(directory: Foundation::URL) throws
+  func sessionDidStart(id: Swift::String, mode: Werci::WerciReplayMode)
+  func errorDidOccur(sessionId: Swift::String, fatal: Swift::Bool)
+  func previousRunsReported()
+  func screenDidChange(_ name: Swift::String)
+  func touch(_ phase: Werci::WerciTouchPhase, x: Swift::Double, y: Swift::Double, time: Foundation::Date)
+  func stop(deleteData: Swift::Bool)
+}
 public enum Werci {
   public static func start(_ options: Werci::WerciOptions)
   public static func log(_ level: Werci::WerciLevel, _ message: Swift::String, _ attributes: [Werci::AppAttribute : Werci::AttributeValue] = [:])
@@ -285,6 +316,7 @@ public struct WerciOptions : @unchecked Swift::Sendable {
   public var deviceIdSalt: Swift::String?
   public var debugLogging: Swift::Bool
   public var crashReporter: (any Werci::WerciCrashReporter)?
+  public var sessionReplay: (any Werci::WerciSessionReplayIntegration)?
   public var hangThresholdMs: Swift::Int64
   public static let defaultHangThresholdMs: Swift::Int64
   public var ignoredHTTPHosts: Swift::Set<Swift::String>
@@ -328,3 +360,8 @@ extension Werci::BreadcrumbType : Swift::Hashable {}
 extension Werci::BreadcrumbType : Swift::RawRepresentable {}
 extension Werci::WerciLevel : Swift::Hashable {}
 extension Werci::WerciLevel : Swift::RawRepresentable {}
+extension Werci::WerciReplayMode : Swift::Equatable {}
+extension Werci::WerciReplayMode : Swift::Hashable {}
+extension Werci::WerciReplayMode : Swift::RawRepresentable {}
+extension Werci::WerciTouchPhase : Swift::Equatable {}
+extension Werci::WerciTouchPhase : Swift::Hashable {}

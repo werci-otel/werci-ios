@@ -1,6 +1,6 @@
 Pod::Spec.new do |s|
   s.name         = 'WerciCrash'
-  s.version      = '0.1.0'
+  s.version      = '0.2.0'
   s.summary      = 'Optional in-process crash reporter for Werci, backed by KSCrash.'
   s.homepage     = 'https://github.com/werci-otel/werci-ios'
   s.license      = { :type => 'Proprietary', :text => 'Copyright Werci. All rights reserved.' }

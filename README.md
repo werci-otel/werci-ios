@@ -4,12 +4,13 @@ The Werci iOS SDK sends your app's crashes, hangs, errors, logs, screens, taps, 
 Werci dashboard. This repo distributes it as binary XCFrameworks for Swift Package Manager and CocoaPods.
 
 - iOS 15 or later, Xcode 26 or later
-- Latest version: **0.1.0** (each version is a tag of this repo)
+- Latest version: **0.2.0** (each version is a tag of this repo)
 
 | Product | Add it | What it captures |
 |---|---|---|
 | `Werci` | always | Logs, handled errors, events, breadcrumbs, metrics, screens, taps, HTTP requests, app launch time, Objective-C exceptions; native crashes and hangs through MetricKit on the next launch |
 | `WerciCrash` | **recommended** | An in-process crash reporter built on [KSCrash](https://github.com/kstenerud/KSCrash): signals, Mach exceptions, C++/Objective-C exceptions and Swift traps at the moment of the crash; watchdog and out-of-memory terminations; main-thread hangs within the session |
+| `WerciReplay` | optional, preview | Session replay: a masked screenshot about once a second, played on the dashboard next to the session (needs a DSN; `options.sessionReplay = WerciSessionReplay(sessionSampleRate:onErrorSampleRate:)`, both 0 by default) |
 
 ## Contents
 
@@ -30,18 +31,19 @@ Werci dashboard. This repo distributes it as binary XCFrameworks for Swift Packa
 ### Swift Package Manager
 
 In Xcode: **File → Add Package Dependencies…**, enter `https://github.com/werci-otel/werci-ios`, choose "Up to Next Major Version" from
-`0.1.0`, and add the products `Werci` and `WerciCrash` to your app target.
+`0.2.0`, and add the products `Werci` and `WerciCrash` to your app target.
 
 In a `Package.swift`:
 
 ```swift
 dependencies: [
-    .package(url: "https://github.com/werci-otel/werci-ios", from: "0.1.0"),
+    .package(url: "https://github.com/werci-otel/werci-ios", from: "0.2.0"),
 ],
 targets: [
     .target(name: "YourApp", dependencies: [
         .product(name: "Werci", package: "werci-ios"),
         .product(name: "WerciCrash", package: "werci-ios"),
+        // .product(name: "WerciReplay", package: "werci-ios"),   // optional
     ]),
 ]
 ```
@@ -50,8 +52,9 @@ targets: [
 
 ```ruby
 target 'YourApp' do
-  pod 'Werci',      :git => 'https://github.com/werci-otel/werci-ios.git', :tag => '0.1.0'
-  pod 'WerciCrash', :git => 'https://github.com/werci-otel/werci-ios.git', :tag => '0.1.0'
+  pod 'Werci',      :git => 'https://github.com/werci-otel/werci-ios.git', :tag => '0.2.0'
+  pod 'WerciCrash', :git => 'https://github.com/werci-otel/werci-ios.git', :tag => '0.2.0'
+  # pod 'WerciReplay', :git => 'https://github.com/werci-otel/werci-ios.git', :tag => '0.2.0'   # optional
 end
 
 # Xcode 27 builds iOS 15+ only, and KSCrash declares iOS 12: raise every pod to the app's minimum.
@@ -65,7 +68,7 @@ post_install do |installer|
 end
 ```
 
-Use the same tag on both lines. Works with and without `use_frameworks!` (dynamic or static).
+Use the same tag on every line. Works with and without `use_frameworks!` (dynamic or static).
 
 `Werci` is a dynamic framework that Xcode embeds in your app. `WerciCrash` is linked statically into your app, and
 KSCrash comes from your package manager: if your app already uses KSCrash, keep a version that both accept (2.6.x).
